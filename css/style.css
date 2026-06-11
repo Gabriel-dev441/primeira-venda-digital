@@ -1,0 +1,546 @@
+/* ==========================================================================
+   1. CONFIGURAÇÕES GERAIS E VARIÁVEIS (Identidade Visual Premium)
+   ========================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap');
+
+:root {
+    --bg-principal: #0b0f19;
+    --bg-secundario: #161b26;
+    --cor-texto: #f3f4f6;
+    --cor-mutada: #9ca3af;
+    --accent: #ffcc00;
+    --accent-hover: #e6b800;
+    --chamada-urgente: #ef4444;
+    --max-width: 1100px;
+    --font: 'Plus Jakarta Sans', sans-serif;
+    --transicao: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-font-smoothing: antialiased;
+}
+
+body {
+    background-color: var(--bg-principal);
+    color: var(--cor-texto);
+    font-family: var(--font);
+    line-height: 1.6;
+    overflow-x: hidden;
+    padding-top: 50px; /* Evita que a faixa fixa cubra o topo */
+}
+
+/* Estado inicial dos elementos (invisíveis e um pouco abaixo) */
+.fade-in-element {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+    will-change: opacity, transform;
+}
+
+/* Estado quando o elemento estiver visível na tela */
+.fade-in-element.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Classe de segurança para substituir estilos inline (exigência do CSP) */
+.texto-destaque {
+    color: #ffcc00;
+}
+
+/* ==========================================================================
+   2. FAIXA DE URGÊNCIA (FIXA NO TOPO)
+   ========================================================================== */
+.faixa-urgencia {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: var(--chamada-urgente);
+    color: #ffffff;
+    text-align: center;
+    padding: 12px 20px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    z-index: 9999;
+    box-shadow: 0 4px 20px rgba(239, 68, 68, 0.2);
+}
+
+#contador {
+    background: rgba(0, 0, 0, 0.25);
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-left: 5px;
+    font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   3. CONFIGURAÇÃO DE LAYOUT DAS SEÇÕES (ALINHAMENTO TEXTO + IMAGEM)
+   ========================================================================== */
+header, 
+main section, 
+footer.rodape {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 80px 24px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: center; /* Centraliza verticalmente o texto e a imagem */
+}
+
+/* Ajustes de hierarquia nos títulos das Seções */
+header h1, 
+main section h2, 
+footer.rodape h2 {
+    grid-column: 1 / -1; /* Título ocupa a largura total da seção */
+    font-size: 2.5rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+    margin-bottom: -10px;
+}
+
+header h1 { font-size: 3.2rem; }
+
+/* Agrupando os textos e listas para ficarem na primeira coluna */
+header p, 
+main section p, 
+main section ul {
+    grid-column: 1;
+    font-size: 1.15rem;
+    color: var(--cor-mutada);
+}
+
+/* Forçando as imagens para a segunda coluna */
+header img, 
+main section img, 
+footer.rodape img {
+    grid-column: 2;
+    width: 100%;
+    max-width: 480px;
+    height: auto;
+    justify-self: center;
+    border-radius: 16px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+}
+
+/* Botões de Ação (CTA) ocupando a base do bloco de texto */
+.btn-cta {
+    grid-column: 1;
+    justify-self: start;
+    background-color: var(--accent);
+    color: #000000;
+    border: none;
+    padding: 18px 36px;
+    font-family: var(--font);
+    font-size: 1.1rem;
+    font-weight: 700;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: var(--transicao);
+    box-shadow: 0 10px 25px rgba(255, 204, 0, 0.2);
+}
+
+.btn-cta:hover {
+    background-color: var(--accent-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(255, 204, 0, 0.35);
+}
+
+/* Ritmo Visual alternado (Zigue-zague sutil no fundo) */
+main section.solucao, 
+main section.prova-social {
+    background-color: var(--bg-secundario);
+    max-width: 100%;
+    padding-left: calc((100% - var(--max-width)) / 2 + 24px);
+    padding-right: calc((100% - var(--max-width)) / 2 + 24px);
+}
+
+/* Limpeza de tags <br> vazias que possam quebrar o grid */
+header br, main section br, footer br {
+    display: none;
+}
+
+/* ==========================================================================
+   4. ESTILIZAÇÃO ESPECÍFICA DE ELEMENTOS (Listas e Depoimentos)
+   ========================================================================== */
+/* Customização da lista de benefícios */
+.beneficios ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.beneficios ul li {
+    position: relative;
+    padding-left: 32px;
+}
+
+.beneficios ul li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    top: 2px;
+    color: var(--accent);
+    font-weight: 800;
+    font-size: 1.2rem;
+}
+
+/* --- Correção do Bug da Prova Social --- */
+/* Força a seção a criar duas colunas principais bem definidas */
+.prova-social {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 48px;
+}
+
+/* Alinha todos os depoimentos estritamente na coluna 1 */
+.prova-social p {
+    grid-column: 1;
+    background: rgba(255, 255, 255, 0.03);
+    border-left: 4px solid var(--accent);
+    padding: 20px;
+    border-radius: 0 12px 12px 0;
+    font-style: italic;
+    margin-bottom: 20px; /* Espaçamento idêntico e uniforme entre cada um dos cards */
+}
+
+/* Remove a margem do último card para não quebrar o alinhamento inferior */
+.prova-social p:last-of-type {
+    margin-bottom: 0;
+}
+
+/* Força a imagem a ficar na coluna 2, centralizada e ocupando o espaço lateral correto */
+.prova-social img {
+    grid-column: 2;
+    grid-row: 2 / span 3; /* Faz a imagem se alinhar verticalmente ao bloco de depoimentos */
+    width: 100%;
+    max-width: 480px;
+    height: auto;
+    justify-self: center;
+    align-self: center;
+}
+
+/* ==========================================================================
+   NOTIFICAÇÕES DE VENDAS (POP-UP FLUTUANTE)
+   ========================================================================== */
+.alerta-venda {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    background-color: #333;
+    color: #fff;
+    padding: 12px 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    z-index: 9999; /* Garante que vai ficar por cima de TUDO */
+    font-family: sans-serif;
+    font-size: 14px;
+    border-left: 5px solid #ffcc00; /* Detalhe em amarelo para chamar atenção */
+    transition: opacity 0.3s ease-in-out;
+}
+
+/* Ajuste específico para Telas Pequenas (Celulares) */
+@media (max-width: 480px) {
+    .alerta-venda {
+        left: 10px;
+        right: 10px; /* Faz o alerta ocupar quase toda a largura da tela do celular */
+        bottom: 10px;
+        font-size: 13px; /* Diminui um pouco a fonte para caber em telas menores */
+        padding: 10px 15px;
+        text-align: center; /* Centraliza o texto no mobile */
+    }
+}
+
+/* Animação com um leve efeito "quique" ao entrar */
+@keyframes popupEntrada {
+    from {
+        opacity: 0;
+        transform: translateY(40px) scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* ==========================================================================
+   ESTILOS DO POP-UP DE SAÍDA (MODAL)
+   ========================================================================== */
+
+/* 1. O fundo escuro que cobre toda a tela */
+.modal-overlay {
+    display: none; /* Começa invisível, o JS muda para 'flex' */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.85); /* Fundo preto bem escuro para dar foco */
+    z-index: 999999; /* Garante que vai ficar por cima de QUALQUER elemento da página */
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(5px); /* Efeito de desfoque no fundo da página (moderno) */
+}
+
+/* 2. A caixa branca do Pop-up */
+.modal-content {
+    background-color: #111111; /* Fundo escuro combinando com a página */
+    color: #ffffff;
+    padding: 40px 30px;
+    border-radius: 15px;
+    max-width: 450px;
+    width: 90%; /* Responsivo para celulares */
+    text-align: center;
+    position: relative;
+    border: 2px solid #ffcc00; /* Borda amarela para chamar atenção */
+    box-shadow: 0 10px 30px rgba(255, 204, 0, 0.2); /* Brilho leve amarelo */
+    animation: popupSurgir 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Animação com leve "coice" */
+}
+
+/* 3. Botão de fechar (O "X" no canto superior direito) */
+.modal-close {
+    position: absolute;
+    top: 12px;
+    right: 20px;
+    font-size: 32px;
+    font-weight: bold;
+    color: #888888;
+    cursor: pointer;
+    transition: color 0.2s ease;
+    line-height: 1;
+}
+
+.modal-close:hover {
+    color: #ffcc00; /* Fica amarelo ao passar o mouse */
+}
+
+/* 4. Textos de dentro do Pop-up */
+.modal-content h2 {
+    font-size: 2rem;
+    margin-bottom: 15px;
+    color: #ffcc00; /* Amarelo de destaque */
+    font-family: sans-serif; /* Ajuste para a fonte padrão do seu tema se necessário */
+}
+
+.modal-content p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-bottom: 25px;
+    color: #dddddd;
+}
+
+/* 5. Botão de Ação (CTA) do Pop-up */
+.modal-button {
+    display: inline-block;
+    width: 100%; /* Ocupa a largura interna do modal */
+    box-sizing: border-box;
+    padding: 16px 20px;
+    background-color: #ffcc00; /* Cor idêntica aos seus destaques */
+    color: #000000; /* Texto preto para dar contraste */
+    text-decoration: none;
+    font-size: 1.2rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(255, 204, 0, 0.4);
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+/* Efeito ao passar o mouse ou clicar no botão */
+.modal-button:hover {
+    background-color: #ffe066; /* Amarelo ligeiramente mais claro */
+    transform: scale(1.03); /* Dá um mini "zoom" de feedback */
+}
+
+.modal-button:active {
+    transform: scale(0.98);
+}
+
+/* 6. Animação de entrada suave */
+@keyframes popupSurgir {
+    from {
+        transform: scale(0.7);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* ==========================================================================
+   SISTEMA DE NOTIFICAÇÕES POP-UP (PROVA SOCIAL)
+   ========================================================================== */
+
+.notificacao-venda {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    background-color: #1a1a1a; /* Fundo escuro combinando com o tema */
+    color: #ffffff;
+    border: 1px solid #ffcc00; /* Bordinha amarela charmosa */
+    padding: 12px 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    z-index: 99999; /* Fica na frente do conteúdo, mas atrás do modal de saída */
+    max-width: 320px;
+    font-family: sans-serif;
+    
+    /* Animação para surgir subindo e sumir descendo */
+    transform: translateY(150%);
+    transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.5s;
+    opacity: 0;
+}
+
+/* Classe ativa que o JavaScript vai injetar para mostrar a notificação */
+.notificacao-venda.mostrar {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+/* Ícone de check verde ou foguinho */
+.notificacao-icone {
+    background-color: #2ed573;
+    color: white;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 14px;
+    flex-shrink: 0;
+}
+
+/* Textos internos */
+.notificacao-texto p {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+.notificacao-texto strong {
+    color: #ffcc00; /* Destaca o nome da pessoa em amarelo */
+}
+
+.notificacao-tempo {
+    display: block;
+    font-size: 0.75rem;
+    color: #aaaaaa;
+    margin-top: 2px;
+}
+
+/* ==========================================================================
+   5. RESPONSIVIDADE COMPLETA (Foco em Dispositivos Móveis até 768px)
+   ========================================================================== */
+
+/* Trata tanto retrato quanto paisagem em telas menores */
+@media (max-width: 768px) {
+    body {
+        padding-top: 65px; /* Mais espaço para texto que quebra linha na faixa */
+    }
+
+    header, 
+    main section, 
+    footer.rodape,
+    main section.solucao, 
+    main section.prova-social {
+        grid-template-columns: 1fr; /* Transforma o grid em uma única coluna vertical */
+        gap: 32px;
+        padding-top: 48px;
+        padding-bottom: 48px;
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    header h1, 
+    main section h2, 
+    footer.rodape h2 {
+        font-size: 1.9rem;
+        text-align: center;
+    }
+
+    header h1 { font-size: 2.2rem; }
+
+    /* Ajusta a ordem para uma leitura natural no mobile: Título -> Texto -> Imagem -> CTA */
+    header p, main section p, main section ul {
+        grid-column: 1;
+        text-align: left;
+        font-size: 1.05rem;
+    }
+
+    header img, main section img, footer.rodape img {
+        grid-column: 1;
+        grid-row: auto; /* Deixa o fluxo empilhar naturalmente */
+        max-width: 100%;
+        margin: 8px 0;
+    }
+
+    .btn-cta {
+        grid-column: 1;
+        justify-self: center;
+        width: 100%; /* Botão full-width no mobile melhora o clique */
+        text-align: center;
+        padding: 16px 24px;
+    }
+
+    /* ... seus estilos mobile anteriores permanecem iguais ... */
+
+    /* Reset estrutural para o mobile na Prova Social */
+    .prova-social {
+        grid-template-columns: 1fr; /* Uma coluna só */
+        gap: 32px;
+    }
+
+    .prova-social p {
+        grid-column: 1;
+        margin-bottom: 16px; /* Espaçamento ideal para telas de toque */
+    }
+
+    .prova-social p:last-of-type {
+        margin-bottom: 0;
+    }
+
+    .prova-social img {
+        grid-column: 1;
+        grid-row: auto; /* Desfaz o emparelhamento lateral, jogando a imagem para baixo dos 3 cards */
+        margin-top: 16px;
+    }
+}
+
+/* Ajuste fino focado em modo paisagem (Landscape) de smartphones antigos/menores */
+@media (max-width: 768px) and (orientation: landscape) {
+    header, main section, footer.rodape {
+        grid-template-columns: 1fr 1fr; /* Retorna para duas colunas se houver espaço lateral */
+        gap: 24px;
+    }
+    
+    header h1, main section h2, footer.rodape h2 {
+        grid-column: 1 / -1;
+        font-size: 1.7rem;
+    }
+
+    header p, main section p, main section ul { grid-column: 1; }
+    header img, main section img, footer.rodape img { grid-column: 2; }
+    .btn-cta { grid-column: 1; justify-self: start; width: auto; }
+}
+
+/* ==========================================================================
+   6. ANIMAÇÕES (Para os scripts de fade-in funcionarem organicamente)
+   ========================================================================== */
+.fade-in-element {
+    opacity: 1; /* Mantido em 1 por padrão para o caso do JS falhar, garantindo acessibilidade */
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
